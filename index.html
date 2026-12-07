@@ -1,698 +1,1079 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Maple Street | The Pâtisserie Experience</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap"
+        rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js" defer></script>
+
     <script src="script.js" defer></script>
+    <script src="clock.js" defer></script>
+    <script src="boutique.js" defer></script>
 </head>
 
 <body>
 
-    <!-- Cinematic loading screen -->
+    <div id="progress"></div>
 
-    <div id="loader">
-        <div class="loader-logo">M.</div>
-        <h2>Maple Street</h2>
-        <p>PREPARING SOMETHING SWEET</p>
-        <div class="loader-track">
-            <span></span>
-        </div>
-    </div>
-
-    <div id="scroll-progress"></div>
-    <div id="cursor-glow"></div>
-    <div id="confetti-container"></div>
-
-    <!-- Announcement -->
+    <!-- ANNOUNCEMENT -->
 
     <div class="announcement">
-        ✦ &nbsp; THE ART OF SLOW MORNINGS &nbsp; ✦
+        ✧ HANDCRAFTED DAILY &nbsp; — &nbsp; A LITTLE TASTE OF PARIS ✧
     </div>
 
-    <!-- Navigation -->
 
-    <nav class="navbar">
 
-        <a href="#home" class="brand">
-            <div class="brand-emblem">M.</div>
-            <div>
+    <!-- MINIMAL LUXURY NAVIGATION -->
+
+    <header class="navbar boutique-nav" id="boutique-nav">
+
+        <a class="brand boutique-brand" href="#home">
+
+            <span class="logo">M</span>
+
+            <div class="boutique-brand-text">
                 <strong>Maple Street</strong>
-                <small>BAKERY & PÂTISSERIE</small>
+                <small>BOULANGERIE & PÂTISSERIE</small>
             </div>
+
         </a>
 
-        <div class="nav-links">
-            <a href="#home">Maison</a>
-            <a href="#story">Our Story</a>
-            <a href="#menu">The Menu</a>
-            <a href="#guestbook">Guestbook</a>
-        </div>
+        <nav aria-label="Main navigation">
 
-        <div class="nav-actions">
+            <a href="#home">Home</a>
+            <a href="#about">Our Story</a>
+            <a href="#menu">Menu</a>
+            <a href="#hours">Hours</a>
+            <a href="#guestbook">Reviews</a>
 
-            <button id="theme-toggle"
-                type="button"
-                aria-label="Switch to evening theme">
-                ☾
-            </button>
+            <span id="nav-indicator"></span>
 
-            <a href="#review-form" class="nav-cta">
-                Leave a note ↗
-            </a>
+        </nav>
 
-        </div>
+        <a href="#review-form" class="button nav-button magnetic-button">
 
-    </nav>
+            ♡ Write a note ↗
 
-    <!-- Hero -->
-
-    <header class="hero" id="home">
-
-        <div class="hero-background"></div>
-        <div class="hero-grid"></div>
-
-        <span class="hero-sparkle sparkle-1">✦</span>
-        <span class="hero-sparkle sparkle-2">✧</span>
-        <span class="hero-sparkle sparkle-3">✦</span>
-
-        <div class="hero-copy">
-
-            <div class="eyebrow">
-                <span></span>
-                THE PÂTISSERIE EXPERIENCE
-            </div>
-
-            <h1>
-                A little taste
-                <em>of happiness.</em>
-            </h1>
-
-            <p>
-                Golden pastries, freshly brewed coffee,
-                and the sweetest little moments.
-                Discover the magic of Maple Street.
-            </p>
-
-            <div class="hero-buttons">
-
-                <a href="#menu" class="primary-button magnetic">
-                    Discover the menu
-                    <span>↗</span>
-                </a>
-
-                <a href="#guestbook" class="underlined-link">
-                    Read our love letters
-                </a>
-
-            </div>
-
-            <div class="hero-rating">
-                <span class="gold-stars">★★★★★</span>
-                <div>
-                    <strong id="hero-average">Freshly baked</strong>
-                    <small>LOVED BY OUR COMMUNITY</small>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- Real Three.js 3D scene -->
-
-        <div class="hero-art" id="hero-art">
-
-            <div class="art-circle"></div>
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
-
-            <div id="pastry-canvas"></div>
-
-            <div class="art-stamp">
-                <small>THE ORIGINAL</small>
-                <strong>with<br>love</strong>
-                <small>MAPLE STREET</small>
-            </div>
-
-            <div class="floating-tag">
-                <span>✧</span>
-                <div>
-                    <strong>Le Croissant</strong>
-                    <small>THE SIGNATURE COLLECTION</small>
-                </div>
-            </div>
-
-            <div class="art-instruction">
-                MOVE YOUR CURSOR TO EXPLORE
-            </div>
-
-            <div class="floating-symbol symbol-one">✦</div>
-            <div class="floating-symbol symbol-two">♡</div>
-            <div class="floating-symbol symbol-three">✧</div>
-
-        </div>
-
-        <div class="hero-bottom">
-            <span>01 — THE MAISON</span>
-            <span>SCROLL TO DISCOVER ↓</span>
-        </div>
+        </a>
 
     </header>
 
-    <!-- Animated marquee -->
 
-    <div class="marquee">
-        <div class="marquee-track">
 
-            <div>
-                Freshly baked ✦ A little luxury ✦
-                Made with love ✦ Bonjour, beautiful ✦
+    <main>
+
+        <!-- =====================================
+                     HERO EXPERIENCE
+        ====================================== -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-copy">
+
+                <p class="eyebrow">
+                    EST. 1987 · THE ART OF BAKING
+                </p>
+
+                <h1>
+                    Life is<br>
+                    <em>sweeter.</em>
+                </h1>
+
+                <p class="hero-description">
+                    A little corner of Paris, a little closer to home.
+                    Discover handcrafted pastries, beautiful mornings,
+                    and moments worth savoring.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#menu" class="button">
+                        Explore the menu ↗
+                    </a>
+
+                    <a href="#about" class="text-link">
+                        Discover our story
+                    </a>
+
+                </div>
+
+                <div class="hero-details">
+                    <span>01 / MADE BY HAND</span>
+                    <span>02 / BAKED WITH LOVE</span>
+                </div>
+
             </div>
 
-            <div aria-hidden="true">
-                Freshly baked ✦ A little luxury ✦
-                Made with love ✦ Bonjour, beautiful ✦
+            <!-- INTERACTIVE 3D BAKERY -->
+
+            <div class="hero-art">
+
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+
+                <span class="sparkle sparkle-one">✧</span>
+                <span class="sparkle sparkle-two">✦</span>
+                <span class="sparkle sparkle-three">✧</span>
+
+                <div class="scene-label">
+                    THE MAPLE STREET MINIATURE
+                </div>
+
+                <div id="bakery-scene">
+
+                    <img class="scene-fallback" src="images/bakery.jpg" alt="Maple Street Bakery">
+
+                </div>
+
+                <div class="seal">
+                    <small>HANDMADE</small>
+                    <span>with love</span>
+                    <small>EST. 1987</small>
+                </div>
+
+                <div class="scene-controls">
+
+                    <button id="lighting-toggle" type="button">
+                        ☾ Evening mode
+                    </button>
+
+                    <button id="rotate-toggle" type="button">
+                        ↻ Auto rotate
+                    </button>
+
+                </div>
+
+                <p class="scene-hint">
+                    Drag to explore · Scroll to discover
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+                     MOVING BANNER
+        ====================================== -->
+
+        <div class="marquee">
+
+            <div class="marquee-track">
+
+                <span>
+                    Freshly baked ✧ Made with love ✧ A taste of Paris ✧ Maple Street ✧
+                </span>
+
+                <span aria-hidden="true">
+                    Freshly baked ✧ Made with love ✧ A taste of Paris ✧ Maple Street ✧
+                </span>
+
+                <span aria-hidden="true">
+                    Freshly baked ✧ Made with love ✧ A taste of Paris ✧ Maple Street ✧
+                </span>
+
+                <span aria-hidden="true">
+                    Freshly baked ✧ Made with love ✧ A taste of Paris ✧ Maple Street ✧
+                </span>
+
             </div>
 
         </div>
-    </div>
 
-    <!-- About -->
+        <!-- =====================================
+                         ABOUT
+        ====================================== -->
 
-    <section class="story-section section" id="story">
+        <section id="about" class="about section reveal">
 
-        <div class="story-image-wrap reveal">
+            <div class="about-photo tilt">
 
-            <div class="story-image">
-
-                <img src="images/bakery.jpg" alt="Maple Street Bakery">
+                <img src="images/bakery.jpg" alt="Fresh pastries displayed at Maple Street Bakery">
 
                 <div class="photo-caption">
                     THE MAPLE STREET EDIT — NO. 01
                 </div>
 
-            </div>
-
-            <div class="story-seal">
-                <span>♡</span>
-                BAKED<br>WITH LOVE
-            </div>
-
-        </div>
-
-        <div class="story-copy reveal">
-
-            <span class="section-kicker">01 / OUR LITTLE STORY</span>
-
-            <h2>
-                Good things<br>
-                take <em>thyme.</em>
-            </h2>
-
-            <p>
-                At Maple Street, we believe the best moments
-                are often the simplest. A warm croissant,
-                a favorite cup of coffee, and a moment to
-                enjoy the little things.
-            </p>
-
-            <p>
-                Our bakery is inspired by timeless European
-                pâtisseries, thoughtful ingredients, and the
-                joy of sharing something delicious.
-            </p>
-
-            <div class="signature">With love, Maple Street</div>
-
-            <div class="story-details">
-
-                <div>
-                    <strong>01.</strong>
-                    <span>Freshly baked</span>
-                </div>
-
-                <div>
-                    <strong>02.</strong>
-                    <span>Handcrafted</span>
-                </div>
-
-                <div>
-                    <strong>03.</strong>
-                    <span>Made with love</span>
+                <div class="photo-stamp">
+                    ♡
+                    <small>BAKED WITH LOVE</small>
                 </div>
 
             </div>
 
-        </div>
+            <div class="about-copy">
 
-    </section>
-
-    <!-- Interactive Menu -->
-
-    <section class="menu-section section" id="menu">
-
-        <div class="section-heading reveal">
-
-            <span class="section-kicker">
-                02 / THE SIGNATURE COLLECTION
-            </span>
-
-            <h2>Love at first <em>bite.</em></h2>
-
-            <p>
-                A collection of our sweetest little favorites.
-                Select an item to review it.
-            </p>
-
-        </div>
-
-        <div class="menu-grid">
-
-            <article class="menu-card tilt-card">
-
-                <span class="menu-number">NO. 01</span>
-                <span class="menu-badge">BESTSELLER</span>
-
-                <div class="menu-picture">
-                    <img src="images/croissant.jpg" alt="Butter Croissant">
-                </div>
-
-                <div class="menu-info">
-                    <span>THE CLASSICS</span>
-                    <h3>Le Croissant</h3>
-                    <p>Golden, buttery, impossibly flaky layers.</p>
-                    <strong>$4.50</strong>
-                </div>
-
-                <button class="order-button"
-                    data-order="Butter Croissant">
-                    Review this item ↗
-                </button>
-
-            </article>
-
-            <article class="menu-card tilt-card">
-
-                <span class="menu-number">NO. 02</span>
-                <span class="menu-badge">SWEET FAVORITE</span>
-
-                <div class="menu-picture">
-                    <img src="images/cinnamon-roll.jpg" alt="Cinnamon Roll">
-                </div>
-
-                <div class="menu-info">
-                    <span>THE COMFORT COLLECTION</span>
-                    <h3>Cinnamon Bliss</h3>
-                    <p>Soft swirls of cinnamon and vanilla glaze.</p>
-                    <strong>$5.25</strong>
-                </div>
-
-                <button class="order-button"
-                    data-order="Cinnamon Roll">
-                    Review this item ↗
-                </button>
-
-            </article>
-
-            <article class="menu-card tilt-card">
-
-                <span class="menu-number">NO. 03</span>
-                <span class="menu-badge">HOUSE FAVORITE</span>
-
-                <div class="menu-picture">
-                    <img src="images/strawberry-danish.jpg" alt="Strawberry Danish">
-                </div>
-
-                <div class="menu-info">
-                    <span>THE FRUIT COLLECTION</span>
-                    <h3>Strawberry Kiss</h3>
-                    <p>Delicate pastry with sweet strawberry filling.</p>
-                    <strong>$5.75</strong>
-                </div>
-
-                <button class="order-button"
-                    data-order="Strawberry Danish">
-                    Review this item ↗
-                </button>
-
-            </article>
-
-        </div>
-
-        <div class="menu-footer">
-            <span>✧</span>
-            A little something sweet for everyone.
-            <span>✧</span>
-        </div>
-
-    </section>
-
-    <!-- Photography Banner -->
-
-    <section class="photo-banner">
-
-        <img src="images/bakery.jpg" alt="Maple Street Bakery">
-
-
-        <div class="photo-overlay"></div>
-
-        <div class="banner-content reveal">
-            <span>THE LITTLE THINGS IN LIFE</span>
-            <h2>Stay a little <em>longer.</em></h2>
-            <p>Good coffee. Good company. Good memories.</p>
-        </div>
-
-    </section>
-
-    <!-- Hours -->
-
-    <section class="hours-section section">
-
-        <div class="hours-decoration">M.</div>
-
-        <div class="hours-copy reveal">
-
-            <span class="section-kicker">03 / COME SAY BONJOUR</span>
-
-            <h2>Our little <em>corner.</em></h2>
-
-            <p>
-                Make a little time for something sweet.
-            </p>
-
-            <div class="hours-list">
-
-                <div>
-                    <span>Monday — Friday</span>
-                    <strong>7 AM — 6 PM</strong>
-                </div>
-
-                <div>
-                    <span>Saturday</span>
-                    <strong>8 AM — 5 PM</strong>
-                </div>
-
-                <div>
-                    <span>Sunday</span>
-                    <strong>8 AM — 3 PM</strong>
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="hours-clock">
-            <div class="clock-face">
-                <span class="clock-12">12</span>
-                <span class="clock-3">3</span>
-                <span class="clock-6">6</span>
-                <span class="clock-9">9</span>
-
-                <div id="hour-hand" class="clock-hand"></div>
-                <div id="minute-hand" class="clock-hand"></div>
-                <div id="second-hand" class="clock-hand"></div>
-
-                <div class="clock-center"></div>
-                <span class="clock-brand">Maple St.</span>
-            </div>
-
-            <p>IT'S ALWAYS PASTRY TIME.</p>
-        </div>
-
-    </section>
-
-    <!-- Guestbook -->
-
-    <section class="guestbook-section section" id="guestbook">
-
-        <div class="section-heading reveal">
-
-            <span class="section-kicker">
-                04 / SIGNED, SEALED & SWEET
-            </span>
-
-            <h2>Little love <em>letters.</em></h2>
-
-            <p>
-                Every visit has a story.
-                We'd love to hear yours.
-            </p>
-
-            <div class="heading-heart">──── ♡ ────</div>
-
-        </div>
-
-        <!-- Live statistics -->
-
-        <div class="stats-grid">
-
-            <div class="stat-card">
-                <span>AVERAGE RATING</span>
-                <strong id="average-stat">—</strong>
-                <small>OUT OF FIVE STARS</small>
-            </div>
-
-            <div class="stat-card">
-                <span>LOVE LETTERS</span>
-                <strong id="count-stat">—</strong>
-                <small>FROM OUR COMMUNITY</small>
-            </div>
-
-            <div class="stat-card">
-                <span>FIVE-STAR REVIEWS</span>
-                <strong id="five-stat">—</strong>
-                <small>MADE WITH LOVE</small>
-            </div>
-
-        </div>
-
-        <div class="review-layout">
-
-            <!-- Review Form -->
-
-            <section class="panel form-panel">
-
-                <div class="panel-label">
-                    <span>01 / YOUR TURN</span>
-                    <span>♡</span>
-                </div>
-
-                <h2>Leave a little love.</h2>
-
-                <p class="panel-description">
-                    Tell us about your sweetest moments.
+                <p class="eyebrow">
+                    01 / OUR LITTLE STORY
                 </p>
 
-                <form id="review-form" novalidate>
+                <h2>
+                    Good things<br>
+                    take <em>thyme.</em>
+                </h2>
 
-                    <label for="name">Your name</label>
+                <p>
+                    At Maple Street, we believe the best moments
+                    are often the simplest. A warm croissant,
+                    a favorite cup of coffee, and a moment to
+                    enjoy the little things.
+                </p>
 
-                    <input type="text"
-                        id="name"
-                        maxlength="40"
-                        autocomplete="given-name"
-                        placeholder="Your first name">
+                <p>
+                    Our bakery is inspired by timeless European
+                    pâtisseries, thoughtful ingredients, and
+                    the joy of sharing something delicious.
+                </p>
 
-                    <!-- NEW FIELD -->
+                <p class="signature">
+                    With love, Maple Street
+                </p>
 
-                    <label for="order">What did you order?</label>
+                <div class="about-values">
 
-                    <select id="order" required>
+                    <div>
+                        <strong>01.</strong>
+                        <small>Freshly baked</small>
+                    </div>
 
-                        <option value="">
-                            Choose your little treat
-                        </option>
+                    <div>
+                        <strong>02.</strong>
+                        <small>Handcrafted</small>
+                    </div>
 
-                        <option>Butter Croissant</option>
-                        <option>Cinnamon Roll</option>
-                        <option>Strawberry Danish</option>
-                        <option>Sourdough Bread</option>
-                        <option>Seasonal Pie</option>
-                        <option>Chocolate Chip Cookie</option>
-                        <option>Coffee & Espresso</option>
-                        <option>Other</option>
+                    <div>
+                        <strong>03.</strong>
+                        <small>Made with love</small>
+                    </div>
 
-                    </select>
+                </div>
 
-                    <label id="rating-label">
-                        How was your visit?
-                    </label>
+            </div>
 
-                    <div class="star-picker"
-                        id="star-picker"
-                        role="group"
-                        aria-labelledby="rating-label">
+        </section>
 
-                        <button type="button"
-                            data-rating="1"
-                            aria-label="1 star">★</button>
+        <!-- =====================================
+                          MENU
+        ====================================== -->
 
-                        <button type="button"
-                            data-rating="2"
-                            aria-label="2 stars">★</button>
+        <section id="menu" class="menu-section section">
 
-                        <button type="button"
-                            data-rating="3"
-                            aria-label="3 stars">★</button>
+            <div class="section-heading reveal">
 
-                        <button type="button"
-                            data-rating="4"
-                            aria-label="4 stars">★</button>
+                <p class="eyebrow">
+                    02 / THE PÂTISSERIE COLLECTION
+                </p>
 
-                        <button type="button"
-                            data-rating="5"
-                            aria-label="5 stars">★</button>
+                <h2>
+                    Little <em>luxuries.</em>
+                </h2>
+
+                <p>
+                    A collection of our sweetest little favorites.
+                    Select an item to review it.
+                </p>
+
+            </div>
+
+            <div class="menu-grid">
+
+                <!-- CROISSANT -->
+
+                <article class="product-card tilt reveal">
+
+                    <span class="product-number">
+                        NO. 01
+                    </span>
+
+                    <div class="product-image">
+
+                        <img src="images/croissant.jpg" alt="Golden butter croissant">
+
+                        <span class="product-badge">
+                            BESTSELLER
+                        </span>
 
                     </div>
 
-                    <input type="hidden" id="rating" value="">
-
-                    <p id="rating-text">
-                        Select your star rating
+                    <p class="eyebrow">
+                        THE CLASSICS
                     </p>
 
-                    <label for="comment">Your little note</label>
+                    <h3>Le Croissant</h3>
 
-                    <div class="textarea-wrap">
+                    <p>
+                        Golden, buttery, impossibly flaky layers.
+                    </p>
 
-                        <textarea id="comment"
-                            maxlength="300"
-                            rows="5"
-                            placeholder="Something about your visit..."></textarea>
+                    <strong class="price">$4.50</strong>
 
-                        <span id="character-count">0 / 300</span>
+                    <button class="outline-button order-button" type="button" data-order="Butter Croissant">
 
-                    </div>
+                        Review this item ↗
 
-                    <button type="submit" id="submit-button">
-                        Send with love ♡
-                        <span>↗</span>
                     </button>
 
-                </form>
+                </article>
 
-                <p id="message" role="status"></p>
+                <!-- CINNAMON ROLL -->
 
-                <div class="form-bottom">
-                    ✧ &nbsp; THANK YOU FOR YOUR KIND WORDS &nbsp; ✧
-                </div>
+                <article class="product-card tilt reveal">
 
-            </section>
+                    <span class="product-number">
+                        NO. 02
+                    </span>
 
-            <!-- Reviews -->
+                    <div class="product-image">
 
-            <section class="panel reviews-panel">
+                        <img src="images/cinnamon-roll.jpg" alt="Fresh cinnamon roll">
 
-                <div class="panel-label">
-                    <span>02 / KIND WORDS</span>
-                    <span>✧</span>
-                </div>
-
-                <h2>From our lovely guests.</h2>
-
-                <p id="summary" class="summary">
-                    Loading reviews...
-                </p>
-
-                <!-- Bonus features -->
-
-                <div class="review-controls">
-
-                    <div class="filter-buttons">
-
-                        <button class="filter-button active"
-                            data-filter="all">All</button>
-
-                        <button class="filter-button"
-                            data-filter="5">5 ★</button>
-
-                        <button class="filter-button"
-                            data-filter="4">4 ★</button>
-
-                        <button class="filter-button"
-                            data-filter="3">3 ★</button>
-
-                        <button class="filter-button"
-                            data-filter="2">2 ★</button>
-
-                        <button class="filter-button"
-                            data-filter="1">1 ★</button>
+                        <span class="product-badge">
+                            SWEET FAVORITE
+                        </span>
 
                     </div>
 
-                    <select id="sort-reviews"
-                        aria-label="Sort reviews">
+                    <p class="eyebrow">
+                        THE COMFORT COLLECTION
+                    </p>
 
-                        <option value="newest">Newest first</option>
-                        <option value="oldest">Oldest first</option>
-                        <option value="highest">Highest rated</option>
-                        <option value="lowest">Lowest rated</option>
+                    <h3>Cinnamon Bliss</h3>
 
-                    </select>
+                    <p>
+                        Soft swirls of cinnamon and vanilla glaze.
+                    </p>
+
+                    <strong class="price">$5.25</strong>
+
+                    <button class="outline-button order-button" type="button" data-order="Cinnamon Roll">
+
+                        Review this item ↗
+
+                    </button>
+
+                </article>
+
+                <!-- STRAWBERRY DANISH -->
+
+                <article class="product-card tilt reveal">
+
+                    <span class="product-number">
+                        NO. 03
+                    </span>
+
+                    <div class="product-image">
+
+                        <img src="images/strawberry-danish.jpg" alt="Strawberry Danish pastry">
+
+                        <span class="product-badge">
+                            HOUSE FAVORITE
+                        </span>
+
+                    </div>
+
+                    <p class="eyebrow">
+                        THE FRUIT COLLECTION
+                    </p>
+
+                    <h3>Strawberry Kiss</h3>
+
+                    <p>
+                        Delicate pastry with sweet strawberry filling.
+                    </p>
+
+                    <strong class="price">$5.75</strong>
+
+                    <button class="outline-button order-button" type="button" data-order="Strawberry Danish">
+
+                        Review this item ↗
+
+                    </button>
+
+                </article>
+
+            </div>
+
+            <p class="menu-note">
+                ✧ A little something sweet for everyone. ✧
+            </p>
+
+        </section>
+
+        <!-- =====================================
+               LUXURY CLOCK & OPENING HOURS
+        ====================================== -->
+
+        <section class="hours-section maple-hours" id="hours">
+
+            <div class="hours-ambient"></div>
+
+            <div class="hours-intro">
+
+                <span class="hours-eyebrow">
+                    ✧ YOUR DAILY LITTLE LUXURY ✧
+                </span>
+
+                <h2>
+                    Meet me at <em>Maple.</em>
+                </h2>
+
+                <p>
+                    There's always time for something sweet.
+                </p>
+
+                <div class="hours-ornament">
+                    ───── ♡ ─────
+                </div>
+
+            </div>
+
+            <div class="hours-experience">
+
+                <!-- 3D ANALOG CLOCK -->
+
+                <div class="clock-display">
+
+                    <div class="clock-orbit orbit-one"></div>
+                    <div class="clock-orbit orbit-two"></div>
+
+                    <span class="clock-sparkle sparkle-one">✧</span>
+                    <span class="clock-sparkle sparkle-two">✦</span>
+                    <span class="clock-sparkle sparkle-three">✧</span>
+
+                    <div class="maple-clock" id="maple-clock">
+
+                        <div class="clock-face">
+
+                            <div id="clock-ticks"></div>
+                            <div id="clock-numbers"></div>
+
+                            <div class="clock-brand">
+                                Maple Street
+                                <small>BOULANGERIE</small>
+                            </div>
+
+                            <div class="clock-hand hour-hand" id="hour-hand"></div>
+
+                            <div class="clock-hand minute-hand" id="minute-hand"></div>
+
+                            <div class="clock-hand second-hand" id="second-hand"></div>
+
+                            <div class="clock-pin"></div>
+
+                            <div class="clock-est">
+                                EST. 1987
+                            </div>
+
+                            <div class="clock-glass"></div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="digital-clock" id="digital-clock">
+                        --:--:--
+                    </div>
+
+                    <div class="clock-timezone">
+                        LOCAL TIME · EASTERN TIME
+                    </div>
 
                 </div>
 
-                <div id="reviews"></div>
+                <!-- OPENING HOURS INFORMATION -->
 
-            </section>
+                <div class="hours-information">
 
-        </div>
+                    <div class="bakery-status" id="bakery-status">
 
-    </section>
+                        <span class="status-light"></span>
 
-    <!-- Closing -->
+                        <div>
 
-    <section class="closing">
+                            <strong id="status-title">
+                                Checking hours...
+                            </strong>
 
-        <div class="closing-orbit"></div>
-        <span class="closing-star">✧</span>
+                            <p id="status-description">
+                                A little sweetness awaits.
+                            </p>
 
-        <div class="reveal">
+                        </div>
 
-            <p>WITH LOVE, ALWAYS</p>
+                        <span class="status-heart">♡</span>
 
-            <h2>Until the next crumb.</h2>
+                    </div>
 
-            <div class="closing-heart">♡</div>
+                    <!-- WEEKDAYS -->
 
-            <p>Thank you for being part of our little story.</p>
+                    <div class="schedule-card">
 
-            <a href="#home" class="closing-button">
-                Back to the top ↑
-            </a>
+                        <div class="schedule-icon">☀</div>
 
-        </div>
+                        <div>
 
-    </section>
+                            <span>
+                                MONDAY — FRIDAY
+                            </span>
 
-    <div class="gingham"></div>
+                            <h3>7 AM — 6 PM</h3>
+
+                            <p>
+                                Your weekday little luxury.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- WEEKENDS -->
+
+                    <div class="schedule-card">
+
+                        <div class="schedule-icon">✧</div>
+
+                        <div>
+
+                            <span>
+                                SATURDAY — SUNDAY
+                            </span>
+
+                            <h3>8 AM — 4 PM</h3>
+
+                            <p>
+                                Slow mornings, sweet moments.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- LIVE COUNTDOWN -->
+
+                    <div class="hours-countdown">
+
+                        <div class="countdown-heading">
+
+                            <span id="countdown-label">
+                                UNTIL CLOSING
+                            </span>
+
+                            <strong id="hours-countdown">
+                                --h --m --s
+                            </strong>
+
+                        </div>
+
+                        <div class="hours-progress-track">
+                            <div id="hours-progress"></div>
+                        </div>
+
+                        <p id="hours-progress-caption">
+                            Every moment is a little sweeter here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="hours-bottom">
+
+                <span>FRESHLY BAKED</span>
+                <span>✦</span>
+                <span>ALWAYS HANDCRAFTED</span>
+                <span>✦</span>
+                <span>MADE WITH LOVE</span>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+                   LUXURY GUESTBOOK
+        ====================================== -->
+
+        <section id="guestbook" class="section guestbook">
+
+            <div class="section-heading reveal">
+
+                <p class="eyebrow">
+                    03 / THE MAPLE STREET GUESTBOOK
+                </p>
+
+                <h2>
+                    Sweet <em>sentiments.</em>
+                </h2>
+
+                <p>
+                    Sweet words from our sweetest customers.
+                </p>
+
+            </div>
+
+            <!-- =================================
+                 NEW INTERACTIVE 3D LOVE LETTER
+            ================================== -->
+
+            <div class="letter-experience" id="letter-experience">
+
+                <!-- ENVELOPE STAGE -->
+
+                <div class="letter-stage">
+
+                    <div class="letter-halo"></div>
+
+                    <div class="letter-ring ring-a"></div>
+                    <div class="letter-ring ring-b"></div>
+
+                    <span class="letter-spark ls-one">✧</span>
+                    <span class="letter-spark ls-two">✦</span>
+                    <span class="letter-spark ls-three">✧</span>
+                    <span class="letter-spark ls-four">♡</span>
+
+                    <div class="envelope-float">
+
+                        <button class="envelope-3d" id="maple-envelope" type="button"
+                            aria-label="Open the Maple Street letter" aria-expanded="false">
+
+                            <!-- BACK OF ENVELOPE -->
+
+                            <span class="envelope-back"></span>
+
+                            <!-- ENVELOPE FLAP -->
+
+                            <span class="envelope-flap"></span>
+
+                            <!-- LETTER INSIDE -->
+
+                            <span class="envelope-paper">
+
+                                <span class="paper-border">
+
+                                    <span class="paper-brand">
+                                        MAPLE STREET
+                                    </span>
+
+                                    <span class="paper-heart">
+                                        ♡
+                                    </span>
+
+                                    <span class="paper-title">
+                                        With love,
+                                    </span>
+
+                                    <strong id="average-rating">
+                                        —
+                                    </strong>
+
+                                    <span class="paper-stars">
+                                        ★★★★★
+                                    </span>
+
+                                    <small>
+                                        OUR GUESTS' AVERAGE RATING
+                                    </small>
+
+                                </span>
+
+                            </span>
+
+                            <!-- FOLDED PAPER LAYERS -->
+
+                            <span class="envelope-left"></span>
+                            <span class="envelope-right"></span>
+                            <span class="envelope-front"></span>
+
+                            <!-- LUXURY WAX SEAL -->
+
+                            <span class="wax-seal">
+
+                                <span>M</span>
+
+                                <small>♡</small>
+
+                            </span>
+
+                            <span class="envelope-address">
+                                TO OUR SWEETEST GUESTS
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                    <p class="envelope-hint" id="envelope-hint">
+                        ✧ Click to unseal your letter ✧
+                    </p>
+
+                </div>
+
+                <!-- LIVE REVIEW STATISTICS -->
+
+                <div class="letter-story">
+
+                    <p class="eyebrow">
+                        THE ART OF MAKING MEMORIES
+                    </p>
+
+                    <h3>
+                        Sealed with<br>
+                        <em>love.</em>
+                    </h3>
+
+                    <p class="letter-description">
+                        Behind every pastry is a little moment of happiness.
+                        Behind every review is a story worth keeping.
+                    </p>
+
+                    <!-- TOTAL REVIEWS -->
+
+                    <div class="letter-stat-row">
+
+                        <div class="letter-stat-icon">
+                            ♡
+                        </div>
+
+                        <div class="letter-stat-copy">
+
+                            <strong id="review-count">
+                                —
+                            </strong>
+
+                            <span>
+                                Little love letters
+                            </span>
+
+                            <small>
+                                Sweet memories from our guests.
+                            </small>
+
+                        </div>
+
+                        <span class="letter-stat-decoration">
+                            01.
+                        </span>
+
+                    </div>
+
+                    <!-- FIVE STAR REVIEWS -->
+
+                    <div class="letter-stat-row">
+
+                        <div class="letter-stat-icon">
+                            ★
+                        </div>
+
+                        <div class="letter-stat-copy">
+
+                            <strong id="five-star-count">
+                                —
+                            </strong>
+
+                            <span>
+                                Perfect experiences
+                            </span>
+
+                            <small>
+                                Five-star moments worth savoring.
+                            </small>
+
+                        </div>
+
+                        <span class="letter-stat-decoration">
+                            02.
+                        </span>
+
+                    </div>
+
+                    <!-- SCROLL TO REVIEW FORM -->
+
+                    <a href="#review-form" class="letter-cta">
+
+                        Write your own love letter
+
+                        <span>↗</span>
+
+                    </a>
+
+                    <p class="letter-signature">
+                        Forever sweet, Maple Street
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- =================================
+                       REVIEW FORM
+            ================================== -->
+
+            <div class="review-layout">
+
+                <div class="form-panel">
+
+                    <p class="eyebrow">
+                        A NOTE FROM YOU
+                    </p>
+
+                    <h3>
+                        Leave some love.
+                    </h3>
+
+                    <p>
+                        Tell us about your Maple Street experience.
+                    </p>
+
+                    <form id="review-form">
+
+                        <!-- NAME -->
+
+                        <label for="name">
+                            Your name
+                        </label>
+
+                        <input id="name" type="text" maxlength="50" placeholder="First name" required>
+
+                        <!-- NEW 3.07 FIELD: ORDER -->
+
+                        <label for="order">
+                            What did you order?
+                        </label>
+
+                        <select id="order" required>
+
+                            <option value="">
+                                Select your little luxury
+                            </option>
+
+                            <option>Butter Croissant</option>
+                            <option>Cinnamon Roll</option>
+                            <option>Strawberry Danish</option>
+                            <option>Sourdough Bread</option>
+                            <option>Seasonal Pie</option>
+                            <option>Coffee</option>
+                            <option>Other</option>
+
+                        </select>
+
+                        <!-- CLICKABLE STAR RATING -->
+
+                        <label>
+                            Your rating
+                        </label>
+
+                        <div class="star-picker" role="group" aria-label="Choose a rating">
+
+                            <button type="button" data-rating="1" aria-label="1 star">
+                                ★
+                            </button>
+
+                            <button type="button" data-rating="2" aria-label="2 stars">
+                                ★
+                            </button>
+
+                            <button type="button" data-rating="3" aria-label="3 stars">
+                                ★
+                            </button>
+
+                            <button type="button" data-rating="4" aria-label="4 stars">
+                                ★
+                            </button>
+
+                            <button type="button" data-rating="5" aria-label="5 stars">
+                                ★
+                            </button>
+
+                        </div>
+
+                        <input type="hidden" id="rating" value="0">
+
+                        <small id="rating-label">
+                            Select your stars
+                        </small>
+
+                        <!-- REVIEW COMMENT -->
+
+                        <label for="comment">
+                            Your love letter
+                        </label>
+
+                        <textarea id="comment" rows="5" maxlength="500"
+                            placeholder="Tell us what made your visit special..." required></textarea>
+
+                        <div class="character-count" id="counter">
+                            0 / 500
+                        </div>
+
+                        <!-- SUBMIT REVIEW -->
+
+                        <button type="submit" id="submit-button" class="button submit-button">
+
+                            Send with love ♡
+
+                        </button>
+
+                        <p id="message" role="status"></p>
+
+                    </form>
+
+                </div>
+
+                <!-- =================================
+                        CUSTOMER REVIEWS
+                ================================== -->
+
+                <div class="reviews-panel">
+
+                    <div class="reviews-heading">
+
+                        <div>
+
+                            <p class="eyebrow">
+                                THE GUESTBOOK
+                            </p>
+
+                            <h3>
+                                Sweet words.
+                            </h3>
+
+                        </div>
+
+                        <!-- SORTING -->
+
+                        <select id="sort-reviews" aria-label="Sort reviews">
+
+                            <option value="newest">
+                                Newest first
+                            </option>
+
+                            <option value="oldest">
+                                Oldest first
+                            </option>
+
+                            <option value="highest">
+                                Highest rated
+                            </option>
+
+                            <option value="lowest">
+                                Lowest rated
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- STAR FILTERS -->
+
+                    <div class="filters">
+
+                        <button type="button" class="filter active" data-filter="all">
+                            All
+                        </button>
+
+                        <button type="button" class="filter" data-filter="5">
+                            5 ★
+                        </button>
+
+                        <button type="button" class="filter" data-filter="4">
+                            4 ★
+                        </button>
+
+                        <button type="button" class="filter" data-filter="3">
+                            3 ★
+                        </button>
+
+                        <button type="button" class="filter" data-filter="2">
+                            2 ★
+                        </button>
+
+                        <button type="button" class="filter" data-filter="1">
+                            1 ★
+                        </button>
+
+                    </div>
+
+                    <!-- REVIEW SUMMARY -->
+
+                    <p id="summary"></p>
+
+                    <!-- LIVE GOOGLE SHEET REVIEWS -->
+
+                    <div id="reviews">
+
+                        <p>
+                            Loading love letters...
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =====================================
+                         FOOTER
+    ====================================== -->
 
     <footer>
 
-        <div class="footer-logo">Maple Street</div>
+        <div class="footer-brand">
 
-        <p>BAKERY & PÂTISSERIE</p>
+            <span class="logo">M</span>
 
-        <div class="footer-line"></div>
+            <h2>
+                Maple Street
+            </h2>
+
+            <p>
+                Life is sweeter here.
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <a href="#home">Home</a>
+            <a href="#about">Our Story</a>
+            <a href="#menu">Menu</a>
+            <a href="#hours">Opening Hours</a>
+            <a href="#guestbook">Reviews</a>
+
+        </div>
 
         <div class="footer-bottom">
-            <span>© 2026 Maple Street Bakery</span>
-            <span>Designed by Evie Oslislo · Web Design 3</span>
-            <span>Class project, not affiliated.</span>
+
+            <span>
+                Designed by Evie Oslislo
+            </span>
+
+            <span>
+                2026 · Class project, not affiliated.
+            </span>
+
         </div>
 
     </footer>
 
-    <button id="back-to-top"
-        type="button"
-        aria-label="Back to top">↑</button>
+    <!-- REVIEW SUBMISSION CONFETTI -->
+
+    <div id="confetti-container"></div>
 
 </body>
+
 </html>
